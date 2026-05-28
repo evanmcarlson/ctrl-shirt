@@ -1,6 +1,10 @@
 import './styles/prompt.css'
 import './styles/index.css'
 
+// chromakey component
+import {chromaKeyComponent} from './chromakey'
+AFRAME.registerComponent('chromakey-video', chromaKeyComponent)
+
 //custom xrextras
 import {XRExtras} from './myxrextras/xrextras.js'
 window.XRExtras = XRExtras

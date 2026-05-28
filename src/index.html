@@ -23,6 +23,7 @@
 
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <script src="https://unpkg.com/aframe-hologram-shader"></script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/dat-gui/0.7.7/dat.gui.min.js" crossorigin="anonymous"></script>
 
 </head>
 
@@ -39,9 +40,10 @@
   landing-page="backgroundColor: #000;"
 >
   <a-assets>
-    <img id="img" src="./assets/transparent.png" />
+    <!-- <img id="img" src="./assets/transparent.png" />
     <img id="words" src="./assets/words.png" />
-    <img id="logo" src="./assets/logo.png" />
+    <img id="logo" src="./assets/logo.png" /> -->
+    <video id="video1" src="./assets/video1.mp4" muted loop></video>
   </a-assets>
 
   <a-camera
@@ -56,18 +58,19 @@
   <a-light type="ambient" intensity="0.7"></a-light>
 
   <xrextras-named-image-target name="sticker1">
-    <a-circle color="black" radius="0.5"></a-circle>
-    <a-plane
+      <a-plane width="1" chromakey-video="src: #video1; color: 0x0; similarity: 0; smoothness: 0; spill: 0;"></a-plane>
+    <!-- <a-circle color="black" radius="0.5"></a-circle> -->
+    <!-- <a-plane
       src="#words"
       material="transparent: true"
       position="0 0 0.001"
       animation__spin="property: rotation; from: 0 0 0; to: 0 0 360; loop: true; easing: linear; dur: 10000"
-    ></a-plane>
-    <a-plane
+    ></a-plane> -->
+    <!-- <a-plane
       src="#logo"
-      material="transparent: true; shader: hologram; numGlitchBars: 20"
+      material="transparent: true; shader: hologram; numGlitchBars: 20; opacity: 0.8"
       position="0 0 0.002"
-    ></a-plane>
+    ></a-plane> -->
     </a-entity>
   </xrextras-named-image-target>
 </a-scene>
